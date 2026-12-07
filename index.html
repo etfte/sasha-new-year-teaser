@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="only light" />
+  <meta name="supported-color-schemes" content="light" />
+  <meta name="theme-color" content="#060c1d" />
+  <meta name="darkreader-lock" />
+  <title>Для Саши — С Новым 2027 годом ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alice&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Great+Vibes&family=Marck+Script&family=Montserrat:wght@500;600;700&family=Philosopher:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css?v=1" />
+</head>
+<body>
+  <!-- Strictly clipped Fairytale Winter Midnight backdrop -->
+  <div class="bg-backdrop" aria-hidden="true">
+    <div class="starfield"></div>
+    <div class="aurora-layer">
+      <div class="aurora-ribbon aurora-ribbon--one"></div>
+      <div class="aurora-ribbon aurora-ribbon--two"></div>
+    </div>
+    <div class="winter-garland"></div>
+    <div class="ambient-glow ambient-glow--top"></div>
+    <div class="ambient-glow ambient-glow--bottom"></div>
+    <div class="ambient-glow ambient-glow--center"></div>
+
+    <!-- Layered snow-drifted hills & pine forest silhouette along the horizon -->
+    <svg
+      class="winter-landscape"
+      viewBox="0 0 1440 260"
+      preserveAspectRatio="xMidYMax slice"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <linearGradient id="horizonMist" x1="720" y1="10" x2="720" y2="220" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#6aa2d8" stop-opacity="0" />
+          <stop offset="58%" stop-color="#3c669c" stop-opacity="0.16" />
+          <stop offset="100%" stop-color="#f4cf88" stop-opacity="0.12" />
+        </linearGradient>
+        <linearGradient id="distantRidge" x1="720" y1="90" x2="720" y2="260" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#172d56" />
+          <stop offset="100%" stop-color="#0d1b38" />
+        </linearGradient>
+        <linearGradient id="midForest" x1="720" y1="105" x2="720" y2="260" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#0f2040" />
+          <stop offset="100%" stop-color="#081226" />
+        </linearGradient>
+        <linearGradient id="frontSnow" x1="720" y1="168" x2="720" y2="260" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#0b1730" />
+          <stop offset="100%" stop-color="#050b18" />
+        </linearGradient>
+      </defs>
+
+      <!-- Soft glowing horizon mist -->
+      <rect x="0" y="0" width="1440" height="260" fill="url(#horizonMist)" />
+
+      <!-- Distant snowy mountain/hill ridge -->
+      <path
+        d="M0 176 Q190 118 410 156 T840 148 T1240 158 Q1355 164 1440 140 L1440 260 L0 260 Z"
+        fill="url(#distantRidge)"
+      />
+
+      <!-- Midground pine forest silhouettes & snowy slopes (flanking left & right) -->
+      <path
+        d="M0 202
+           L22 162 L34 184 L54 136 L72 174 L86 150 L104 188
+           L130 142 L150 184 L168 158 L186 194
+           Q260 182 332 196
+           L350 166 L366 196 L384 156 L404 198
+           Q560 176 720 198
+           Q885 214 1030 192
+           L1050 158 L1068 192 L1088 148 L1110 192
+           Q1175 182 1238 190
+           L1258 146 L1278 184 L1298 130 L1322 180 L1340 152 L1360 188 L1388 134 L1412 182 L1440 154
+           L1440 260 L0 260 Z"
+        fill="url(#midForest)"
+      />
+
+      <!-- Foreground soft snowdrifts with moonlit rim -->
+      <path
+        d="M0 216 Q240 186 520 212 T1020 206 Q1250 192 1440 214 L1440 260 L0 260 Z"
+        fill="url(#frontSnow)"
+      />
+      <path
+        d="M0 216 Q240 186 520 212 T1020 206 Q1250 192 1440 214"
+        stroke="rgba(186, 214, 255, 0.16)"
+        stroke-width="1.4"
+        fill="none"
+      />
+
+      <!-- Subtle foreground hero spruces on far edges -->
+      <path
+        d="M18 260 L18 228 L-6 232 L14 202 L-2 204 L18 174 L10 174 L26 146 L42 174 L34 174 L54 204 L38 202 L58 232 L34 228 L34 260 Z
+           M92 260 L92 236 L74 238 L90 214 L78 215 L94 190 L110 215 L98 214 L114 238 L96 236 L96 260 Z
+           M1344 260 L1344 235 L1326 237 L1342 212 L1330 213 L1346 188 L1362 213 L1350 212 L1366 237 L1348 235 L1348 260 Z
+           M1412 260 L1412 226 L1388 230 L1408 200 L1392 202 L1412 170 L1404 170 L1420 142 L1436 170 L1428 170 L1448 202 L1432 200 L1452 230 L1428 226 L1428 260 Z"
+        fill="#040915"
+      />
+
+      <!-- Tiny warm distant village lights nestled on the snowy slope -->
+      <circle cx="292" cy="196" r="1.8" fill="#fbd384" opacity="0.72" />
+      <circle cx="301" cy="198" r="1.3" fill="#fbd384" opacity="0.52" />
+      <circle cx="1152" cy="192" r="1.8" fill="#fbd384" opacity="0.68" />
+      <circle cx="1162" cy="194" r="1.4" fill="#fbd384" opacity="0.5" />
+    </svg>
+
+    <canvas id="snow-canvas"></canvas>
+  </div>
+  <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+
+  <!-- Top controls -->
+  <header class="top-bar">
+    <div class="brand-badge">
+      <span class="brand-badge__spark" aria-hidden="true">✦</span>
+      <span>Зима 2026 / 2027</span>
+    </div>
+    <div class="top-controls">
+      <button
+        id="sound-toggle"
+        class="icon-btn"
+        type="button"
+        aria-label="Включить или выключить звук"
+        title="Звук"
+      >
+        <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+        <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <line x1="23" y1="9" x2="17" y2="15" />
+          <line x1="17" y1="9" x2="23" y2="15" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- Envelope + Cards Scene -->
+    <section class="envelope-scene" id="envelope-scene" aria-label="Новогоднее письмо для Саши">
+      <div class="envelope-halo" aria-hidden="true"></div>
+
+      <div class="envelope-wrapper" id="envelope-wrapper">
+        <!-- Back wall & luxury inner liner of envelope -->
+        <div class="envelope-back">
+          <div class="envelope-liner" aria-hidden="true"></div>
+        </div>
+
+        <!-- Letter Deck inside envelope -->
+        <div class="letter-deck" id="letter-deck" aria-live="polite">
+          <!-- Page 1 -->
+          <article class="letter-page is-active" data-page="0">
+            <div class="page-filigree" aria-hidden="true">
+              <span class="filigree-corner filigree-corner--tl"></span>
+              <span class="filigree-corner filigree-corner--tr"></span>
+              <span class="filigree-corner filigree-corner--bl"></span>
+              <span class="filigree-corner filigree-corner--br"></span>
+            </div>
+            <div class="page-inner">
+              <div class="page-ornament" aria-hidden="true">
+                <svg viewBox="0 0 200 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M10 14H74" stroke="currentColor" stroke-opacity="0.45" stroke-width="1" />
+                  <path d="M126 14H190" stroke="currentColor" stroke-opacity="0.45" stroke-width="1" />
+                  <path d="M62 14C67 9.5 71 8.5 76 14C71 19.5 67 18.5 62 14Z" stroke="currentColor" stroke-opacity="0.55" stroke-width="0.95" />
+                  <path d="M138 14C133 9.5 129 8.5 124 14C129 19.5 133 18.5 138 14Z" stroke="currentColor" stroke-opacity="0.55" stroke-width="0.95" />
+                  <circle cx="52" cy="14" r="1.6" fill="currentColor" fill-opacity="0.7" />
+                  <circle cx="148" cy="14" r="1.6" fill="currentColor" fill-opacity="0.7" />
+                  <path d="M100 2L103.2 10.8L112 14L103.2 17.2L100 26L96.8 17.2L88 14L96.8 10.8L100 2Z" fill="currentColor" />
+                </svg>
+              </div>
+              <span class="page-kicker">Письмо № 1 · Главная</span>
+              <h1 class="page-title script-font">С Новым годом, Саша!</h1>
+              <p class="page-lead">
+                Пусть этот маленький зимний конверт принесёт тебе столько же тепла,
+                сколько ты даришь мне каждый день.
+              </p>
+              <div class="pine-divider" aria-hidden="true">
+                <span></span>
+                <em>✦ ❄ ✦</em>
+                <span></span>
+              </div>
+              <p class="page-text page-text--center">
+                Впереди — <strong>2027 год</strong>, и я хочу, чтобы он начался для тебя
+                с улыбки, новогоднего волшебства и мысли о том, как сильно ты мне дорога.
+              </p>
+              <div class="page-tap-cue">Нажми или свайпни, чтобы перелистнуть →</div>
+            </div>
+          </article>
+
+          <!-- Page 2 (Teaser Finale) -->
+          <article class="letter-page" data-page="1">
+            <div class="page-filigree" aria-hidden="true">
+              <span class="filigree-corner filigree-corner--tl"></span>
+              <span class="filigree-corner filigree-corner--tr"></span>
+              <span class="filigree-corner filigree-corner--bl"></span>
+              <span class="filigree-corner filigree-corner--br"></span>
+            </div>
+            <div class="page-inner page-inner--finale">
+              <span class="page-kicker">Письмо № 2 · Продолжение скоро</span>
+              <h2 class="page-title teaser-title">Продолжение увидишь в новый год ❤️</h2>
+              <div class="pine-divider" aria-hidden="true">
+                <span></span>
+                <em>✦ ❄ ✦</em>
+                <span></span>
+              </div>
+              <p class="page-quote teaser-apology">
+                <span class="page-quote__mark" aria-hidden="true">✦</span>
+                Извини меня еще раз за сегодня 😣
+              </p>
+              <div class="finale-actions">
+                <button type="button" class="btn-outline" id="replay-btn">
+                  Сложить обратно в конверт
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Front pocket of envelope (Crafted SVG Stationery) -->
+        <div class="envelope-pocket" aria-hidden="true">
+          <svg class="envelope-pocket__svg" viewBox="0 0 464 312" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="envLeftGrad" x1="0" y1="0" x2="240" y2="260" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#e5d4b6" />
+                <stop offset="100%" stop-color="#ccb690" />
+              </linearGradient>
+              <linearGradient id="envRightGrad" x1="464" y1="0" x2="224" y2="260" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#e3d1b2" />
+                <stop offset="100%" stop-color="#c8b18b" />
+              </linearGradient>
+              <linearGradient id="envBottomGrad" x1="232" y1="132" x2="232" y2="312" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f0e3cb" />
+                <stop offset="100%" stop-color="#dbc7a3" />
+              </linearGradient>
+            </defs>
+            <!-- Left & Right Fold Wings -->
+            <path d="M0 0 L242 162 L0 312 Z" fill="url(#envLeftGrad)" />
+            <path d="M464 0 L222 162 L464 312 Z" fill="url(#envRightGrad)" />
+            <!-- Diagonal Gold Hairline Seams -->
+            <path d="M0 4 L232 158 L464 4" stroke="rgba(255,250,240,0.42)" stroke-width="1" fill="none" />
+            <!-- Soft Pocket Depth Shadow (filter-free for iOS WebKit 60fps) -->
+            <path d="M0 312 L210 142 Q232 126 254 142 L464 312 Z" fill="rgba(42,27,14,0.11)" />
+            <!-- Bottom Pocket Flap with Smooth Rounded Crest -->
+            <path
+              d="M0 312 L212 146 Q232 131 252 146 L464 312 Z"
+              fill="url(#envBottomGrad)"
+            />
+            <path
+              d="M6 310 L214 149 Q232 135 250 149 L458 310"
+              stroke="rgba(207,158,68,0.42)"
+              stroke-width="1"
+              fill="none"
+            />
+          </svg>
+
+          <div class="envelope-pocket__foil-line"></div>
+
+          <!-- Wavy postal cancellation + vintage postmark -->
+          <div class="envelope-postmark" aria-hidden="true">
+            <span>31 · 12</span>
+            <small>С НОВЫМ ГОДОМ</small>
+          </div>
+          <svg class="envelope-cancel-waves" viewBox="0 0 64 24" fill="none" aria-hidden="true">
+            <path d="M2 6C10 2 18 10 26 6C34 2 42 10 50 6C56 3 60 6 62 6" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" />
+            <path d="M2 12C10 8 18 16 26 12C34 8 42 16 50 12C56 9 60 12 62 12" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" />
+            <path d="M2 18C10 14 18 22 26 18C34 14 42 22 50 18C56 15 60 18 62 18" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" />
+          </svg>
+
+          <div class="envelope-label">
+            <span class="envelope-label__kicker">Личное письмо</span>
+            <span class="envelope-label__to">Для Саши</span>
+            <span class="envelope-label__sub">С Новым 2027 годом ❄️</span>
+          </div>
+
+          <div class="envelope-stamp" aria-hidden="true">
+            <div class="envelope-stamp__inner">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35">
+                <path d="M12 2.5v19M5.3 5.3l13.4 13.4M2.5 12h19M5.3 18.7L18.7 5.3" stroke-linecap="round" />
+                <circle cx="12" cy="12" r="2.4" fill="currentColor" />
+              </svg>
+              <span>2027</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top envelope flap (Smooth Rounded Tip + Gold Trim, filter-free for 120Hz mobile) -->
+        <div class="envelope-flap" id="envelope-flap" aria-hidden="true">
+          <svg class="envelope-flap__svg" viewBox="0 0 464 190" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="envFlapGrad" x1="232" y1="0" x2="232" y2="184" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f6ecda" />
+                <stop offset="68%" stop-color="#ede0c6" />
+                <stop offset="100%" stop-color="#dfd0b0" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M0 18 L464 18 L256 174 Q232 190 208 174 Z"
+              fill="rgba(26, 15, 6, 0.16)"
+            />
+            <path
+              d="M0 16 Q0 0 16 0 L448 0 Q464 0 464 16 L254 168 Q232 183 210 168 Z"
+              fill="url(#envFlapGrad)"
+            />
+            <path
+              d="M12 10 L452 10 L249 159 Q232 171 215 159 Z"
+              stroke="rgba(207,158,68,0.38)"
+              stroke-width="1"
+              fill="none"
+            />
+          </svg>
+        </div>
+
+        <!-- Bespoke 3D Wax Seal trigger -->
+        <button
+          type="button"
+          class="wax-seal"
+          id="wax-seal"
+          aria-label="Открыть новогодний конверт для Саши"
+        >
+          <span class="wax-seal__glow" aria-hidden="true"></span>
+          <span class="wax-seal__ring" aria-hidden="true"></span>
+          <svg class="wax-seal__crest" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 3.5v25M5.8 9.8l20.4 12.4M26.2 9.8L5.8 22.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            <path d="M13.6 5.8L16 8.2l2.4-2.4M13.6 26.2L16 23.8l2.4 2.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+            <path
+              d="M16 19.3C16 19.3 12.2 16.8 12.2 14.3C12.2 13.1 13.1 12.2 14.3 12.2C15 12.2 15.6 12.6 16 13.2C16.4 12.6 17 12.2 17.7 12.2C18.9 12.2 19.8 13.1 19.8 14.3C19.8 16.8 16 19.3 16 19.3Z"
+              fill="currentColor"
+            />
+          </svg>
+          <span class="wax-seal__text">Открыть</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js?v=1"></script>
+</body>
+</html>

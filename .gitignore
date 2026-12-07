@@ -1,0 +1,19 @@
+# Environment & secrets
+.env
+.env.*
+credentials.json
+secrets.*
+
+# Logs & temporary files
+*.log
+tmp/
+temp/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Forbidden instructions
+GEMINI.md
+**/GEMINI.md

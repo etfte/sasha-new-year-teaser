@@ -1,0 +1,2128 @@
+:root {
+  color-scheme: light;
+  color-scheme: only light;
+  --bg-deep: #050a18;
+  --bg-sapphire: #0d1d3c;
+  --bg-midnight: #081228;
+  --bg-horizon: #152b54;
+  --bg-glow-gold: rgba(246, 204, 118, 0.22);
+  --bg-glow-aurora: rgba(94, 214, 202, 0.14);
+
+  --paper-cream: #fdf9f0;
+  --paper-warm: #f5e9d2;
+  --paper-edge: #dcc69f;
+  --ink-dark: #1d1410;
+  --ink-muted: #2d201a;
+
+  --gold: #c9963b;
+  --gold-light: #f4da99;
+  --gold-soft: rgba(201, 150, 59, 0.2);
+  --crimson: #941d24;
+  --crimson-dark: #691016;
+
+  --env-front: #e5d5b7;
+  --env-back: #bda57e;
+  --env-flap: #eee1c7;
+
+  --shadow-lg: 0 34px 84px rgba(0, 0, 0, 0.65);
+  --shadow-card: 0 24px 58px rgba(4, 9, 13, 0.52);
+
+  --radius-card: 20px;
+  --transition-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+  touch-action: pan-y;
+  color-scheme: light;
+  color-scheme: only light;
+  forced-color-adjust: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+  color: var(--ink-dark);
+  background-color: var(--bg-deep);
+  background-image:
+    radial-gradient(ellipse at 78% 14%, rgba(162, 198, 255, 0.14) 0%, transparent 48%),
+    radial-gradient(ellipse at 22% 24%, rgba(88, 204, 194, 0.1) 0%, transparent 52%),
+    radial-gradient(ellipse at 50% 92%, rgba(44, 86, 148, 0.36) 0%, transparent 58%),
+    linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-midnight) 42%, var(--bg-sapphire) 78%, var(--bg-horizon) 100%);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+  min-height: 100dvh;
+  position: relative;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Clipped fixed backdrop container */
+.bg-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Crisp multi-depth midnight starfield */
+.starfield {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    radial-gradient(1.6px 1.6px at 11% 16%, rgba(255, 244, 214, 0.85), transparent),
+    radial-gradient(1.2px 1.2px at 21% 34%, rgba(226, 238, 255, 0.68), transparent),
+    radial-gradient(1.8px 1.8px at 34% 10%, rgba(255, 236, 188, 0.8), transparent),
+    radial-gradient(1px 1px at 46% 24%, rgba(235, 244, 255, 0.62), transparent),
+    radial-gradient(1.5px 1.5px at 59% 13%, rgba(255, 240, 200, 0.76), transparent),
+    radial-gradient(2px 2px at 74% 18%, rgba(255, 236, 184, 0.88), transparent),
+    radial-gradient(1.2px 1.2px at 86% 11%, rgba(228, 240, 255, 0.72), transparent),
+    radial-gradient(1.4px 1.4px at 92% 32%, rgba(255, 238, 196, 0.66), transparent),
+    radial-gradient(1px 1px at 15% 54%, rgba(228, 240, 255, 0.54), transparent),
+    radial-gradient(1.4px 1.4px at 83% 52%, rgba(255, 236, 192, 0.58), transparent),
+    radial-gradient(1px 1px at 28% 68%, rgba(235, 244, 255, 0.48), transparent),
+    radial-gradient(1.3px 1.3px at 68% 64%, rgba(255, 240, 200, 0.52), transparent);
+  animation: twinkle 5.5s ease-in-out infinite alternate;
+}
+
+/* Soft Northern Lights (Aurora Borealis) ribbons */
+.aurora-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.aurora-ribbon {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(46px);
+  will-change: transform, opacity;
+}
+
+.aurora-ribbon--one {
+  width: 120%;
+  height: 240px;
+  top: -50px;
+  left: -10%;
+  background: linear-gradient(
+    98deg,
+    transparent 6%,
+    rgba(82, 214, 198, 0.17) 28%,
+    rgba(118, 188, 250, 0.16) 54%,
+    rgba(178, 134, 232, 0.13) 76%,
+    transparent 94%
+  );
+  transform: rotate(-5deg);
+  animation: auroraDriftOne 13s ease-in-out infinite alternate;
+}
+
+.aurora-ribbon--two {
+  width: 110%;
+  height: 190px;
+  top: 40px;
+  right: -12%;
+  background: linear-gradient(
+    -95deg,
+    transparent 8%,
+    rgba(246, 212, 138, 0.11) 32%,
+    rgba(92, 218, 192, 0.13) 62%,
+    transparent 92%
+  );
+  transform: rotate(4deg);
+  animation: auroraDriftTwo 16s ease-in-out infinite alternate;
+}
+
+@keyframes auroraDriftOne {
+  0% {
+    opacity: 0.72;
+    transform: translate3d(-2%, 0, 0) rotate(-5deg) scaleY(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(2%, 14px, 0) rotate(-2deg) scaleY(1.1);
+  }
+}
+
+@keyframes auroraDriftTwo {
+  0% {
+    opacity: 0.65;
+    transform: translate3d(2%, 0, 0) rotate(4deg) scaleY(1.06);
+  }
+  100% {
+    opacity: 0.95;
+    transform: translate3d(-3%, -12px, 0) rotate(1.5deg) scaleY(0.92);
+  }
+}
+
+/* Soft out-of-focus warm fairy-light garland bokeh along top edge */
+.winter-garland {
+  position: absolute;
+  top: -24px;
+  left: 0;
+  right: 0;
+  height: 130px;
+  pointer-events: none;
+  z-index: 2;
+  background-image:
+    radial-gradient(circle at 9% 20px, rgba(252, 216, 136, 0.28) 0%, transparent 48px),
+    radial-gradient(circle at 24% 10px, rgba(255, 234, 182, 0.22) 0%, transparent 42px),
+    radial-gradient(circle at 41% 24px, rgba(248, 204, 118, 0.26) 0%, transparent 52px),
+    radial-gradient(circle at 58% 12px, rgba(255, 232, 176, 0.22) 0%, transparent 46px),
+    radial-gradient(circle at 75% 24px, rgba(248, 204, 118, 0.27) 0%, transparent 50px),
+    radial-gradient(circle at 91% 14px, rgba(255, 230, 170, 0.24) 0%, transparent 44px);
+  animation: garlandGlow 5s ease-in-out infinite alternate;
+}
+
+/* Snowy pine forest horizon silhouette */
+.winter-landscape {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(128px, 21vh, 215px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+@keyframes garlandGlow {
+  0% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.55; }
+  100% { opacity: 0.95; }
+}
+
+#snow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.ambient-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(95px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambient-glow--top {
+  width: 440px;
+  height: 440px;
+  top: -140px;
+  right: -90px;
+  background: var(--bg-glow-gold);
+}
+
+.ambient-glow--bottom {
+  width: 480px;
+  height: 480px;
+  bottom: -140px;
+  left: -100px;
+  background: var(--bg-glow-aurora);
+}
+
+.ambient-glow--center {
+  width: 560px;
+  height: 420px;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(248, 214, 142, 0.13), transparent 70%);
+}
+
+/* Top Bar */
+.top-bar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) 24px 0;
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(10, 21, 46, 0.56);
+  border: 1px solid rgba(244, 218, 153, 0.34);
+  color: var(--gold-light);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.brand-badge__spark {
+  font-size: 11px;
+  color: var(--gold-light);
+  text-shadow: 0 0 10px rgba(244, 218, 153, 0.8);
+}
+
+.top-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 218, 153, 0.34);
+  background: rgba(10, 21, 46, 0.56);
+  color: var(--gold-light);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.icon-btn:hover {
+  transform: scale(1.07);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--gold-light);
+}
+
+.icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.icon-btn .icon-sound-off {
+  display: none;
+}
+
+.icon-btn.is-muted .icon-sound-on {
+  display: none;
+}
+
+.icon-btn.is-muted .icon-sound-off {
+  display: block;
+}
+
+/* Main Stage (strictly clipped horizontally so transformed cards/glows never widen mobile viewport) */
+.stage {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  overflow-x: clip;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px calc(18px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Envelope Scene */
+.envelope-scene {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  perspective: 1600px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Warm candlelight halo behind the envelope & opened deck (clamped to viewport width) */
+.envelope-halo {
+  position: absolute;
+  width: min(420px, 86vw);
+  height: 340px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(244, 212, 142, 0.2) 0%,
+    rgba(164, 42, 52, 0.08) 45%,
+    transparent 72%
+  );
+  filter: blur(26px);
+  pointer-events: none;
+  z-index: 0;
+  transition: width 0.7s var(--transition-ease), height 0.7s var(--transition-ease), opacity 0.6s ease;
+}
+
+.envelope-scene.is-open .envelope-halo {
+  width: min(460px, 90vw);
+  height: 500px;
+  opacity: 0.9;
+}
+
+.envelope-scene.is-open.is-finale .envelope-halo {
+  background: radial-gradient(
+    circle,
+    rgba(248, 214, 132, 0.34) 0%,
+    rgba(182, 48, 58, 0.16) 48%,
+    transparent 74%
+  );
+  opacity: 1;
+}
+
+.envelope-wrapper {
+  position: relative;
+  z-index: 2;
+  width: min(464px, 92vw);
+  height: 312px;
+  touch-action: pan-y;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.envelope-scene.has-back-secret:not(.is-open) .envelope-wrapper {
+  touch-action: none;
+}
+
+@media (hover: hover) {
+  .envelope-scene:not(.is-open):not(.is-closing):not(.is-flipping-out-front):not(.is-pre-front):not(.is-flipped-back):not(.is-dragging-flip):hover .envelope-wrapper {
+    transform: translateY(-4px);
+  }
+}
+
+.envelope-scene.is-dragging-flip:not(.is-flipped-back) .envelope-wrapper {
+  transform: perspective(1400px) rotateY(var(--drag-rot, 0deg));
+  transition: none;
+}
+
+.envelope-scene.is-flipping-out-front .envelope-wrapper {
+  transform: perspective(1400px) rotateY(calc(var(--flip-dir, -1) * 90deg));
+  transition: transform 0.25s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  pointer-events: none;
+}
+
+.envelope-scene.is-pre-front .envelope-wrapper {
+  transform: perspective(1400px) rotateY(calc(var(--flip-dir, -1) * -90deg));
+  transition: none !important;
+}
+
+.envelope-scene.is-flipped-back .envelope-wrapper {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: none;
+}
+
+/* Back wall of envelope */
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background-color: var(--env-back);
+  background-image: linear-gradient(160deg, #cdb690 0%, var(--env-back) 100%);
+  border-radius: 18px;
+  box-shadow:
+    var(--shadow-lg),
+    0 0 0 1px rgba(244, 218, 153, 0.34),
+    0 0 46px rgba(201, 150, 59, 0.14);
+  z-index: 1;
+  overflow: hidden;
+  will-change: transform, opacity;
+  transition: transform 0.44s var(--transition-ease), opacity 0.36s ease;
+}
+
+/* Decorative emerald-gold holiday liner visible inside the envelope */
+.envelope-liner {
+  position: absolute;
+  inset: 6px;
+  border-radius: 13px;
+  border: 1px solid rgba(244, 218, 153, 0.28);
+  background:
+    radial-gradient(circle at 20% 25%, rgba(244, 218, 153, 0.22) 1.2px, transparent 1.8px),
+    radial-gradient(circle at 70% 65%, rgba(244, 218, 153, 0.18) 1.2px, transparent 1.8px),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(13, 37, 43, 0.95),
+      rgba(13, 37, 43, 0.95) 14px,
+      rgba(19, 50, 57, 0.95) 14px,
+      rgba(19, 50, 57, 0.95) 28px
+    );
+  background-size: 38px 38px, 52px 52px, auto;
+}
+
+/* Letter Deck (constant centered coordinates, zero layout reflow, z-index 4 between liner & pocket) */
+.letter-deck {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 50%;
+  height: min(496px, calc(100dvh - 104px));
+  transform: translate3d(0, -50%, 0);
+  z-index: 4;
+  touch-action: none;
+  pointer-events: none;
+}
+
+.envelope-scene.is-open .letter-deck {
+  pointer-events: auto;
+}
+
+/* Individual Page (600gsm Luxury Cotton Card) */
+.letter-page {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: auto;
+  min-height: 446px;
+  max-height: 100%;
+  color-scheme: light;
+  color-scheme: only light;
+  color: var(--ink-dark);
+  background-color: var(--paper-cream);
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.92) 0%, transparent 58%),
+    radial-gradient(circle at 88% 12%, rgba(201, 150, 59, 0.12), transparent 46%),
+    radial-gradient(circle at 12% 88%, rgba(148, 29, 36, 0.05), transparent 44%),
+    linear-gradient(176deg, var(--paper-cream) 0%, var(--paper-warm) 100%);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--paper-edge);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 6px 0 -2px #f2e5cb,
+    0 7px 0 -2px rgba(201, 150, 59, 0.45),
+    0 12px 0 -5px #e7d6b5,
+    0 13px 0 -5px rgba(201, 150, 59, 0.34),
+    var(--shadow-card);
+  padding: 26px 28px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transform-origin: center center;
+  cursor: pointer;
+  z-index: 3;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, calc(-50% + 14px), 0) scale(0.95);
+  transition:
+    transform 0.38s var(--transition-ease),
+    opacity 0.16s ease 0.22s,
+    visibility 0s linear 0.38s;
+  overflow: hidden;
+}
+
+.letter-page[data-page="1"] {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    var(--shadow-card);
+}
+
+.teaser-title {
+  line-height: 1.24;
+  max-width: 18ch;
+  margin: 0 auto;
+}
+
+.teaser-apology {
+  width: 100%;
+  font-size: 18px;
+}
+
+/* Concentric Double Gold-Foil Rounded Frame (matches outer 20px radius seamlessly) */
+.letter-page::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border-radius: 12px;
+  border: 1px solid rgba(196, 146, 56, 0.46);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.letter-page::after {
+  content: '';
+  position: absolute;
+  inset: 13px;
+  border-radius: 9px;
+  border: 1px solid rgba(196, 146, 56, 0.22);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Rounded Corner Filigree Accents (harmonized curves, zero sharp angles) */
+.page-filigree {
+  position: absolute;
+  inset: 15px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.filigree-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: rgba(186, 136, 48, 0.55);
+  border-style: solid;
+  border-width: 0;
+}
+
+.filigree-corner::after {
+  content: '✦';
+  position: absolute;
+  font-size: 7.5px;
+  line-height: 1;
+  color: rgba(186, 136, 48, 0.72);
+}
+
+.filigree-corner--tl {
+  top: 0;
+  left: 0;
+  border-top-width: 1.2px;
+  border-left-width: 1.2px;
+  border-top-left-radius: 7px;
+}
+.filigree-corner--tl::after { top: 3px; left: 4px; }
+
+.filigree-corner--tr {
+  top: 0;
+  right: 0;
+  border-top-width: 1.2px;
+  border-right-width: 1.2px;
+  border-top-right-radius: 7px;
+}
+.filigree-corner--tr::after { top: 3px; right: 4px; }
+
+.filigree-corner--bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1.2px;
+  border-left-width: 1.2px;
+  border-bottom-left-radius: 7px;
+}
+.filigree-corner--bl::after { bottom: 3px; left: 4px; }
+
+.filigree-corner--br {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 1.2px;
+  border-right-width: 1.2px;
+  border-bottom-right-radius: 7px;
+}
+.filigree-corner--br::after { bottom: 3px; right: 4px; }
+
+/* State 1: Closed — cards neatly tucked inside envelope pocket */
+.envelope-scene:not(.is-open):not(.is-closing) .letter-page {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, -46%, 0) scale(0.54);
+  transition: none;
+}
+
+/* State 2: Opening & Open — envelope glides down & dissolves cleanly */
+.envelope-scene.is-open .envelope-back,
+.envelope-scene.is-open .envelope-pocket {
+  transform: translate3d(0, 88px, 0) scale(0.92);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.44s var(--transition-ease) 0.22s,
+    opacity 0.34s ease 0.24s;
+}
+
+/* Active visible page while reading */
+.envelope-scene.is-open .letter-page.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 5;
+  transform: translate3d(0, -50%, 0) scale(1);
+  transition:
+    transform 0.38s var(--transition-ease),
+    opacity 0.08s linear,
+    visibility 0s linear 0s;
+}
+
+/* Initial rise out of envelope when wax seal is first clicked */
+.envelope-scene.is-open.is-opening .letter-page.is-active {
+  transition:
+    transform 0.48s var(--transition-ease) 0.16s,
+    opacity 0.18s ease 0.14s,
+    visibility 0s linear 0.14s;
+}
+
+/* Outgoing card sweeps left solid, then fades once clear */
+.envelope-scene.is-open .letter-page.is-flipped {
+  opacity: 0;
+  visibility: hidden;
+  z-index: 7;
+  pointer-events: none;
+  transform: translate3d(-114%, calc(-50% - 14px), 0) rotateZ(-7deg) scale(0.94);
+  transition:
+    transform 0.4s var(--transition-ease),
+    opacity 0.2s ease 0.14s,
+    visibility 0s linear 0.4s;
+}
+
+/* State 3: Two-Stage Folding Back Into Envelope (.is-closing) */
+.envelope-scene.is-closing .letter-page:not(.is-active) {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transition: none !important;
+}
+
+.envelope-scene.is-closing .letter-page.is-active {
+  opacity: 0;
+  visibility: hidden;
+  z-index: 5;
+  pointer-events: none;
+  box-shadow: var(--shadow-card);
+  transform: translate3d(0, -46%, 0) scale(0.54);
+  transition:
+    transform 0.38s var(--transition-ease) 0s,
+    opacity 0.16s ease 0.22s,
+    visibility 0s linear 0.38s;
+}
+
+.envelope-scene.is-closing .envelope-back,
+.envelope-scene.is-closing .envelope-pocket {
+  transform: translate3d(0, 0, 0) scale(1);
+  opacity: 1;
+  transition:
+    transform 0.36s var(--transition-ease) 0s,
+    opacity 0.24s ease 0s;
+}
+
+/* Instant silent reset frame after closing finishes */
+.envelope-scene.is-resetting,
+.envelope-scene.is-resetting * {
+  transition: none !important;
+}
+
+@media (hover: hover) {
+  .letter-page:hover.is-active {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.94),
+      0 6px 0 -2px #f2e5cb,
+      0 7px 0 -2px rgba(201, 150, 59, 0.48),
+      0 12px 0 -5px #e7d6b5,
+      0 13px 0 -5px rgba(201, 150, 59, 0.38),
+      0 26px 60px rgba(0, 0, 0, 0.52);
+  }
+
+  .letter-page[data-page="1"]:hover.is-active {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.94),
+      0 26px 60px rgba(0, 0, 0, 0.52);
+  }
+}
+
+/* Page Inner Typography & Layout */
+.page-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: auto 0;
+  justify-content: center;
+  gap: 12px;
+  opacity: 1;
+}
+
+.page-inner--finale {
+  align-items: center;
+  text-align: center;
+  gap: 13px;
+}
+
+.page-ornament {
+  width: 156px;
+  margin: 0 auto -2px;
+  color: var(--gold);
+}
+
+.page-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--crimson);
+}
+
+.page-kicker::before,
+.page-kicker::after {
+  content: '';
+  width: 22px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(148, 29, 36, 0.42));
+}
+
+.page-kicker::after {
+  background: linear-gradient(270deg, transparent, rgba(148, 29, 36, 0.42));
+}
+
+.page-title {
+  font-family: 'Alice', 'Playfair Display', Georgia, serif;
+  font-variant-numeric: lining-nums;
+  font-size: clamp(23.5px, 4.8vw, 29.5px);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: 0.01em;
+  text-align: center;
+  color: #381a15;
+}
+
+.script-font {
+  font-family: 'Great Vibes', 'Marck Script', 'Cormorant Garamond', cursive;
+  font-size: clamp(37px, 6.8vw, 45px);
+  font-weight: 400;
+  line-height: 1.16;
+  padding: 2px 4px;
+  color: var(--crimson-dark);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.page-lead {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.42;
+  text-align: center;
+  color: var(--ink-dark);
+}
+
+.pine-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #b47c1f;
+  margin: 1px 0;
+}
+
+.pine-divider span {
+  width: 44px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(180, 124, 31, 0.52), transparent);
+}
+
+.pine-divider em {
+  font-style: normal;
+  font-size: 12.5px;
+  letter-spacing: 0.22em;
+}
+
+.page-text {
+  font-family: 'Philosopher', 'Cormorant Garamond', Georgia, serif;
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.54;
+  color: var(--ink-muted);
+}
+
+.page-text strong {
+  color: var(--crimson-dark);
+  font-weight: 700;
+}
+
+.page-text--center {
+  text-align: center;
+}
+
+/* Romantic Editorial Quote Card (Page 2) */
+.page-quote {
+  position: relative;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 18.5px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--crimson-dark);
+  padding: 16px 20px 15px;
+  margin: 3px 0;
+  background-color: #faefd9;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.75), transparent 70%),
+    linear-gradient(145deg, rgba(201, 150, 59, 0.13), rgba(255, 255, 255, 0.52));
+  border: 1px solid rgba(201, 150, 59, 0.42);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 5px 15px rgba(110, 80, 32, 0.07);
+}
+
+.page-quote__mark {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #fcf5e6;
+  padding: 0 7px;
+  font-style: normal;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--gold);
+}
+
+.page-tap-cue {
+  align-self: center;
+  margin-top: 6px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(148, 29, 36, 0.06);
+  border: 1px solid rgba(148, 29, 36, 0.16);
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--crimson);
+  animation: pulseCue 2.4s ease-in-out infinite;
+}
+
+@keyframes pulseCue {
+  0%, 100% { opacity: 0.78; }
+  50% { opacity: 1; }
+}
+
+/* Reasons list (Page 3) */
+.reasons-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reasons-list li {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 11px 14px;
+  background-color: #fcf6ea;
+  background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(250, 241, 224, 0.62));
+  border: 1px solid rgba(201, 150, 59, 0.36);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 4px 12px rgba(90, 65, 30, 0.05);
+}
+
+.reason-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fffdf8 0%, #f4e6ca 100%);
+  border: 1px solid rgba(186, 136, 48, 0.45);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.75),
+    0 3px 8px rgba(120, 88, 34, 0.1);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.reasons-list strong {
+  display: block;
+  font-family: 'Alice', 'Playfair Display', Georgia, serif;
+  font-size: 16.5px;
+  font-weight: 400;
+  color: #381a15;
+  margin-bottom: 2px;
+}
+
+.reasons-list p {
+  font-family: 'Philosopher', 'Cormorant Garamond', Georgia, serif;
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+/* Wishes Grid (Page 4) */
+.wishes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.wish-card {
+  background-color: #fcf6ea;
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.9), rgba(249, 239, 220, 0.58));
+  border: 1px solid rgba(196, 146, 56, 0.38);
+  border-radius: 14px;
+  padding: 13px 10px 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 4px 12px rgba(90, 65, 30, 0.05);
+}
+
+.wish-card span {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fffdf8 0%, #f4e6ca 100%);
+  border: 1px solid rgba(186, 136, 48, 0.45);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.75),
+    0 3px 8px rgba(120, 88, 34, 0.09);
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  line-height: 1;
+}
+
+.wish-card p {
+  font-family: 'Philosopher', 'Cormorant Garamond', Georgia, serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.36;
+  color: var(--ink-dark);
+}
+
+/* Coupon Box (Page 5 — Gold-Foiled Luxury Voucher) */
+.coupon-box {
+  position: relative;
+  background-color: #faefd9;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.78), transparent 68%),
+    linear-gradient(135deg, rgba(201, 150, 59, 0.18), rgba(255, 255, 255, 0.64) 52%, rgba(148, 29, 36, 0.07));
+  border: 1.5px dashed var(--gold);
+  border-radius: 16px;
+  padding: 15px 18px 15px;
+  margin: 0 4px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 255, 255, 0.55),
+    0 8px 22px rgba(95, 68, 25, 0.09);
+  transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+.coupon-box.is-activated {
+  background-color: #f3f7f0;
+  background-image: linear-gradient(135deg, rgba(201, 150, 59, 0.24), rgba(255, 255, 255, 0.78) 52%, rgba(45, 106, 79, 0.14));
+  border-style: solid;
+  border-color: #2d6a4f;
+}
+
+/* Clean ticket side cutouts */
+.coupon-notch {
+  position: absolute;
+  top: 54%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--paper-cream);
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.coupon-notch--left {
+  left: -10px;
+  border-right: 1.5px dashed var(--gold);
+}
+
+.coupon-notch--right {
+  right: -10px;
+  border-left: 1.5px dashed var(--gold);
+}
+
+.coupon-box.is-activated .coupon-notch--left {
+  border-right: 1.5px solid #2d6a4f;
+}
+
+.coupon-box.is-activated .coupon-notch--right {
+  border-left: 1.5px solid #2d6a4f;
+}
+
+.coupon-box__edition {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #9e7122;
+}
+
+.coupon-box__title {
+  font-size: 32px;
+  line-height: 1.14;
+}
+
+.coupon-box__desc {
+  font-family: 'Philosopher', 'Cormorant Garamond', Georgia, serif;
+  font-size: 14.2px;
+  font-weight: 400;
+  line-height: 1.46;
+  color: var(--ink-muted);
+}
+
+.coupon-divider {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 2px 0;
+  color: var(--gold);
+  font-size: 10px;
+}
+
+.coupon-divider::before,
+.coupon-divider::after {
+  content: '';
+  flex: 1;
+  border-top: 1px dashed rgba(186, 136, 48, 0.48);
+}
+
+.coupon-box.is-activated .coupon-divider {
+  color: #2d6a4f;
+}
+
+.coupon-box.is-activated .coupon-divider::before,
+.coupon-box.is-activated .coupon-divider::after {
+  border-top-color: rgba(45, 106, 79, 0.42);
+}
+
+.coupon-stamp-btn {
+  position: relative;
+  overflow: hidden;
+  margin-top: 2px;
+  padding: 10.5px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 218, 153, 0.48);
+  background: linear-gradient(135deg, #b0252e 0%, var(--crimson-dark) 100%);
+  color: #fff8ef;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 7px 18px rgba(148, 29, 36, 0.36);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.coupon-stamp-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  transform: skewX(-20deg);
+  animation: btnShimmer 3.6s ease-in-out infinite;
+}
+
+@keyframes btnShimmer {
+  0%, 60% { left: -120%; }
+  100% { left: 160%; }
+}
+
+.coupon-stamp-btn:not(:disabled):not(.is-disabled):hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 10px 22px rgba(148, 29, 36, 0.45);
+}
+
+.coupon-stamp-btn.is-done {
+  background: linear-gradient(135deg, #2d6a4f, #1b4332);
+  border-color: rgba(183, 228, 199, 0.45);
+  box-shadow: 0 6px 16px rgba(27, 67, 50, 0.35);
+}
+
+.coupon-stamp-btn.is-done::after {
+  animation: none;
+  display: none;
+}
+
+.coupon-stamp-btn.is-shake {
+  animation: couponNudge 0.45s ease;
+}
+
+.coupon-lock-note {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--crimson);
+  line-height: 1.35;
+}
+
+.coupon-lock-note:empty {
+  display: none;
+}
+
+/* Multi-step coupon views & wish composer */
+.coupon-view {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+
+.coupon-view.is-hidden {
+  display: none;
+}
+
+.wish-composer__label {
+  font-family: 'Philosopher', 'Cormorant Garamond', Georgia, serif;
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: var(--ink-muted);
+}
+
+.wish-composer__input {
+  width: 100%;
+  resize: none;
+  border-radius: 12px;
+  border: 1px solid rgba(186, 136, 48, 0.55);
+  background-color: #fffdf9;
+  color: var(--ink-dark);
+  font-family: 'Philosopher', 'Cormorant Garamond', Georgia, serif;
+  /* 16px prevents automatic page zoom on iOS Safari (iPhone 11) when keyboard opens */
+  font-size: 16px;
+  line-height: 1.4;
+  padding: 9px 12px;
+  outline: none;
+  box-shadow: inset 0 1px 4px rgba(90, 65, 30, 0.08);
+  -webkit-user-select: text;
+  user-select: text;
+  touch-action: pan-y;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wish-composer__input::placeholder {
+  color: rgba(95, 72, 58, 0.52);
+}
+
+.wish-composer__input:focus {
+  border-color: var(--crimson);
+  box-shadow: 0 0 0 3px rgba(148, 29, 36, 0.12);
+}
+
+.wish-composer__actions {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.wish-composer__actions .coupon-stamp-btn {
+  margin-top: 0;
+}
+
+.wish-back-btn {
+  padding: 9.5px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 29, 36, 0.28);
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.wish-back-btn:hover {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--crimson-dark);
+}
+
+.coupon-stamp-btn:disabled,
+.coupon-stamp-btn.is-disabled,
+.wish-open-btn:disabled,
+.wish-open-btn.is-disabled {
+  background: linear-gradient(135deg, #c2bdb6 0%, #9b958e 100%);
+  border: 1px solid rgba(145, 138, 130, 0.45);
+  color: rgba(255, 252, 248, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 4px 10px rgba(72, 65, 58, 0.14);
+  filter: grayscale(1);
+  opacity: 0.78;
+  cursor: not-allowed;
+  transform: none;
+  transition: none;
+}
+
+.coupon-stamp-btn:disabled::after,
+.coupon-stamp-btn.is-disabled::after,
+.wish-open-btn:disabled::after,
+.wish-open-btn.is-disabled::after {
+  animation: none;
+  display: none;
+}
+
+.coupon-stamp-btn:disabled:hover,
+.coupon-stamp-btn.is-disabled:hover,
+.wish-open-btn:disabled:hover,
+.wish-open-btn.is-disabled:hover {
+  transform: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 4px 10px rgba(72, 65, 58, 0.14);
+}
+
+/* Dedicated slot below coupon so button fades in smoothly without jumping layout */
+.wish-footer-slot {
+  position: relative;
+  min-height: 40px;
+  display: grid;
+  place-items: center;
+  margin-top: 2px;
+}
+
+.wish-footer-slot.is-collapsed {
+  display: none;
+}
+
+.wish-trigger-wrap {
+  grid-area: 1 / 1;
+  display: flex;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 6px, 0);
+  transition:
+    opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 1.15s;
+}
+
+.wish-trigger-wrap.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.08s,
+    transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.08s,
+    visibility 0s linear 0s;
+}
+
+.wish-open-btn {
+  position: relative;
+  overflow: hidden;
+  padding: 9.5px 22px;
+  border-radius: 999px;
+  border: 1.5px solid var(--crimson);
+  background: linear-gradient(135deg, #b0252e 0%, var(--crimson-dark) 100%);
+  color: #fff8ef;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(148, 29, 36, 0.3);
+  transition:
+    transform 0.25s var(--transition-ease),
+    box-shadow 0.28s ease;
+}
+
+.wish-open-btn:not(:disabled):not(.is-disabled):hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 9px 20px rgba(148, 29, 36, 0.4);
+}
+
+.wish-open-btn.is-shake {
+  animation: couponNudge 0.45s ease;
+}
+
+.wish-sent-note {
+  grid-area: 1 / 1;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: rgba(45, 106, 79, 0.11);
+  border: 1px solid rgba(45, 106, 79, 0.36);
+  color: #1b4332;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 5px, 0);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.9s;
+}
+
+.wish-sent-note.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  cursor: pointer;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.05s,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.05s,
+    background 0.2s ease,
+    visibility 0s linear 0s;
+}
+
+.wish-sent-note.is-visible:hover {
+  background: rgba(45, 106, 79, 0.17);
+}
+
+@keyframes couponNudge {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px) rotate(-2deg); }
+  45% { transform: translateX(6px) rotate(2deg); }
+  70% { transform: translateX(-4px) rotate(-1deg); }
+  85% { transform: translateX(3px); }
+}
+
+/* Finale (Page 6) */
+.finale-heart {
+  width: 64px;
+  height: 64px;
+  cursor: pointer;
+  outline: none;
+  animation: heartbeat 2.1s ease-in-out infinite;
+  filter: drop-shadow(0 8px 16px rgba(148, 29, 36, 0.24));
+  transition: filter 0.3s ease;
+}
+
+.finale-heart:active {
+  filter: drop-shadow(0 6px 20px rgba(196, 46, 56, 0.48));
+}
+
+.finale-heart svg {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  20% { transform: scale(1.09); }
+  40% { transform: scale(1); }
+  60% { transform: scale(1.05); }
+}
+
+.signature {
+  font-family: 'Great Vibes', 'Marck Script', cursive;
+  font-size: clamp(28px, 6vw, 33px);
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--crimson-dark);
+}
+
+.signature-heart {
+  display: inline-block;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 0.8em;
+  margin-left: 4px;
+  vertical-align: 1px;
+  animation: pulseHeart 2s infinite ease-in-out;
+}
+
+@keyframes pulseHeart {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+
+.finale-actions {
+  margin-top: 2px;
+}
+
+.btn-outline {
+  padding: 10px 24px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(148, 29, 36, 0.72);
+  background: rgba(255, 255, 255, 0.58);
+  color: var(--crimson-dark);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(90, 30, 30, 0.08);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-outline:hover {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #fff8ef;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(148, 29, 36, 0.28);
+}
+
+/* Envelope Front Pocket (SVG Crafted) */
+.envelope-pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  border-radius: 18px;
+  overflow: hidden;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition: transform 0.44s var(--transition-ease), opacity 0.36s ease;
+}
+
+.envelope-pocket__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Subtle gold hairline frame + periodic warm foil gleam on closed envelope front */
+.envelope-pocket__foil-line {
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(201, 150, 59, 0.34);
+  border-radius: 12px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.envelope-pocket__foil-line::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -130%;
+  width: 52%;
+  height: 140%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 244, 210, 0.04) 35%,
+    rgba(255, 244, 212, 0.32) 50%,
+    rgba(255, 244, 210, 0.04) 65%,
+    transparent 100%
+  );
+  transform: skewX(-22deg);
+  animation: envelopeFoilGleam 6.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.envelope-scene.is-open .envelope-pocket__foil-line::after {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes envelopeFoilGleam {
+  0%, 68% { left: -130%; }
+  100% { left: 165%; }
+}
+
+/* Vintage holiday postmark + wavy cancellation */
+.envelope-postmark {
+  position: absolute;
+  right: 82px;
+  bottom: 27px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1.4px solid rgba(148, 29, 36, 0.28);
+  box-shadow: inset 0 0 0 2px rgba(255, 250, 240, 0.2), inset 0 0 0 3px rgba(148, 29, 36, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: rgba(132, 24, 30, 0.46);
+  transform: rotate(-12deg);
+  text-align: center;
+  z-index: 2;
+}
+
+.envelope-postmark span {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.envelope-postmark small {
+  font-size: 5.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-top: 2px;
+}
+
+.envelope-cancel-waves {
+  position: absolute;
+  right: 52px;
+  bottom: 42px;
+  width: 44px;
+  height: 16px;
+  color: rgba(132, 24, 30, 0.26);
+  transform: rotate(-6deg);
+  z-index: 1;
+}
+
+.envelope-label {
+  position: absolute;
+  left: 24px;
+  bottom: 22px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.envelope-label__kicker {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: rgba(105, 16, 22, 0.68);
+}
+
+.envelope-label__to {
+  font-family: 'Great Vibes', 'Marck Script', cursive;
+  font-size: 38px;
+  line-height: 1.08;
+  color: var(--crimson-dark);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.envelope-label__sub {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+/* Perforated luxury collector's stamp */
+.envelope-stamp {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  width: 58px;
+  height: 68px;
+  padding: 5px;
+  background-color: #fdf7ea;
+  outline: 2.5px dotted #fdf7ea;
+  border-radius: 2px;
+  transform: rotate(4deg);
+  box-shadow: 0 6px 16px rgba(36, 22, 10, 0.22);
+  z-index: 2;
+}
+
+.envelope-stamp__inner {
+  width: 100%;
+  height: 100%;
+  border: 1.2px solid rgba(148, 29, 36, 0.5);
+  box-shadow: inset 0 0 0 2px rgba(201, 150, 59, 0.28);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--crimson-dark);
+  background: linear-gradient(160deg, rgba(201, 150, 59, 0.14), rgba(255, 255, 255, 0.4));
+}
+
+.envelope-stamp__inner svg {
+  width: 22px;
+  height: 22px;
+  color: var(--gold);
+}
+
+.envelope-stamp__inner span {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+}
+
+/* Top Envelope Flap (Outer div glides in sync with envelope; inner SVG rotates cleanly on hinge) */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 190px;
+  z-index: 8;
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.envelope-flap__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform-origin: top center;
+  transform: perspective(1200px) rotateX(0deg);
+  will-change: transform;
+}
+
+/* Opening: inner SVG flips open immediately (0–0.38s), outer div glides down & fades with envelope (0.22–0.66s) */
+.envelope-scene.is-open .envelope-flap {
+  z-index: 2;
+  opacity: 0;
+  transform: translate3d(0, 88px, 0) scale(0.92);
+  transition:
+    z-index 0s linear 0.24s,
+    transform 0.44s var(--transition-ease) 0.22s,
+    opacity 0.34s ease 0.24s;
+}
+
+.envelope-scene.is-open .envelope-flap__svg {
+  transform: perspective(1200px) rotateX(180deg);
+  transition: transform 0.38s var(--transition-ease) 0s;
+}
+
+/* Closing Phase 1 (0–320ms): outer div rises in sync with envelope while flap stays open behind shrinking card */
+.envelope-scene.is-closing .envelope-flap {
+  z-index: 2;
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    transform 0.34s var(--transition-ease) 0s,
+    opacity 0.22s ease 0s;
+}
+
+.envelope-scene.is-closing .envelope-flap__svg {
+  transform: perspective(1200px) rotateX(180deg);
+  transition: none;
+}
+
+/* Closing Phase 2 (320–720ms): card is tucked inside pocket, flap moves to front & hinges shut */
+.envelope-scene.is-closing.is-sealing .envelope-flap {
+  z-index: 8;
+}
+
+.envelope-scene.is-closing.is-sealing .envelope-flap__svg {
+  transform: perspective(1200px) rotateX(0deg);
+  transition: transform 0.38s var(--transition-ease) 0s;
+}
+
+/* Bespoke 3D Wax Seal */
+.wax-seal {
+  position: absolute;
+  left: 50%;
+  top: 164px;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  width: 86px;
+  height: 86px;
+  border-radius: 48% 52% 50% 50% / 51% 48% 52% 49%;
+  border: none;
+  background: radial-gradient(circle at 32% 26%, #dc4a52 0%, #9f1e26 54%, #610c12 100%);
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.48),
+    0 0 0 4px rgba(132, 22, 28, 0.36),
+    inset 0 3px 8px rgba(255, 228, 228, 0.42),
+    inset 0 -6px 12px rgba(42, 4, 7, 0.76);
+  color: #fdf0d8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  transition: transform 0.35s var(--transition-ease), opacity 0.35s ease, box-shadow 0.3s ease;
+}
+
+.wax-seal__glow {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 218, 153, 0.42), transparent 68%);
+  z-index: -1;
+  animation: sealPulse 2.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes sealPulse {
+  0%, 100% { transform: scale(0.94); opacity: 0.65; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+
+.wax-seal:hover {
+  transform: translate(-50%, -53%) scale(1.07);
+  box-shadow:
+    0 18px 36px rgba(0, 0, 0, 0.56),
+    0 0 0 5px rgba(148, 29, 36, 0.44),
+    0 0 28px rgba(244, 218, 153, 0.46),
+    inset 0 3px 8px rgba(255, 228, 228, 0.46),
+    inset 0 -6px 12px rgba(42, 4, 7, 0.76);
+}
+
+.wax-seal__ring {
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  border: 1.4px solid rgba(253, 240, 216, 0.48);
+  box-shadow:
+    0 0 0 2px rgba(78, 9, 13, 0.45),
+    inset 0 2px 5px rgba(48, 5, 8, 0.5);
+  pointer-events: none;
+}
+
+.wax-seal__crest {
+  width: 25px;
+  height: 25px;
+  color: #fcecd2;
+  filter: drop-shadow(0 1px 2px rgba(48, 5, 8, 0.55));
+}
+
+.wax-seal__text {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 2px rgba(48, 5, 8, 0.65);
+}
+
+.envelope-scene.is-open .wax-seal {
+  opacity: 0;
+  transform: translate3d(-50%, -50%, 0) scale(0.55);
+  pointer-events: none;
+  transition: transform 0.24s ease, opacity 0.2s ease;
+}
+
+.envelope-scene.is-closing .wax-seal {
+  opacity: 1;
+  transform: translate3d(-50%, -50%, 0) scale(1);
+  pointer-events: none;
+  transition:
+    opacity 0.22s ease 0.52s,
+    transform 0.26s var(--transition-ease) 0.52s;
+}
+
+/* Fixed clipped layer for confetti particle bursts so particles never widen body scrollWidth */
+.fx-layer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 60;
+}
+
+.spark-particle {
+  position: absolute;
+  pointer-events: none;
+  font-size: 16px;
+  will-change: transform, opacity;
+}
+
+/* Expanding golden ring when breaking the wax seal */
+.seal-ripple {
+  position: absolute;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  border: 1.6px solid rgba(248, 222, 156, 0.88);
+  box-shadow:
+    0 0 22px rgba(248, 222, 156, 0.55),
+    inset 0 0 14px rgba(248, 222, 156, 0.32);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 520px) {
+  .top-bar {
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 18px 0;
+  }
+
+  .envelope-wrapper {
+    height: 274px;
+  }
+
+  .envelope-flap {
+    height: 164px;
+  }
+
+  .wax-seal {
+    top: 145px;
+    width: 78px;
+    height: 78px;
+  }
+
+  .envelope-postmark {
+    right: 74px;
+    bottom: 22px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .envelope-cancel-waves {
+    right: 48px;
+    bottom: 35px;
+    width: 38px;
+  }
+
+  .envelope-stamp {
+    right: 16px;
+    bottom: 16px;
+    width: 52px;
+    height: 60px;
+  }
+
+  .envelope-label__to {
+    font-size: 34px;
+  }
+
+  .letter-deck {
+    left: 8px;
+    right: 8px;
+    height: min(490px, calc(100dvh - 104px));
+  }
+
+  .letter-page {
+    min-height: 422px;
+    padding: 22px 19px 20px;
+  }
+
+  .page-kicker {
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+  }
+
+  .page-inner {
+    gap: 10px;
+  }
+
+  .page-title {
+    font-size: 23.5px;
+  }
+
+  .script-font {
+    font-size: 35px;
+  }
+
+  .page-lead {
+    font-size: 17px;
+  }
+
+  .page-text {
+    font-size: 14.5px;
+    line-height: 1.48;
+  }
+
+  .page-quote {
+    font-size: 16.5px;
+    padding: 13px 14px 12px;
+  }
+
+  .page-tap-cue {
+    animation: none;
+    font-size: 11px;
+    padding: 5px 13px;
+  }
+
+  .wishes-grid {
+    gap: 7px;
+  }
+
+  .letter-page[data-page="3"] .page-inner {
+    gap: 8px;
+  }
+
+  .letter-page[data-page="3"] .page-title {
+    font-size: 21.5px;
+    line-height: 1.14;
+  }
+
+  .wish-card {
+    padding: 9px 8px 8px;
+    gap: 5px;
+  }
+
+  .wish-card span {
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+  }
+
+  .wish-card p {
+    font-size: 11.8px;
+    line-height: 1.28;
+  }
+
+  .letter-page[data-page="3"] .page-text {
+    font-size: 13.2px;
+    line-height: 1.38;
+  }
+
+  .coupon-box {
+    padding: 13px 14px 13px;
+    gap: 6px;
+  }
+
+  .coupon-box__desc {
+    font-size: 13.6px;
+    line-height: 1.42;
+  }
+
+  .coupon-box__edition {
+    font-size: 8.5px;
+    letter-spacing: 0.1em;
+    line-height: 1.35;
+  }
+
+  .coupon-box__title {
+    font-size: 28px;
+  }
+
+  .wish-open-btn {
+    padding: 9px 20px;
+    font-size: 12px;
+  }
+
+  .signature {
+    font-size: clamp(23px, 6.2vw, 29px);
+  }
+}
+
+@media (max-width: 520px) and (max-height: 700px) {
+  .letter-deck {
+    height: min(476px, calc(100dvh - 96px));
+    touch-action: pan-y;
+  }
+
+  .letter-page {
+    min-height: 0;
+  }
+
+  .letter-page[data-page="3"] {
+    padding: 18px 16px 16px;
+  }
+
+  .letter-page[data-page="3"] .page-inner,
+  .letter-page[data-page="4"] .page-inner {
+    gap: 6px;
+    overflow: hidden;
+  }
+
+  .letter-page[data-page="4"] {
+    padding: 17px 16px 15px;
+  }
+
+  .letter-page[data-page="4"] .page-title {
+    font-size: 21px;
+    line-height: 1.12;
+  }
+
+  .letter-page[data-page="4"] .coupon-box {
+    padding: 10px 12px;
+    gap: 4px;
+  }
+
+  .letter-page[data-page="4"] .coupon-box__title {
+    font-size: 24px;
+    line-height: 1.1;
+  }
+
+  .letter-page[data-page="4"] .coupon-box__desc {
+    font-size: 12.6px;
+    line-height: 1.32;
+  }
+
+  .letter-page[data-page="4"] .coupon-stamp-btn {
+    padding: 8px 18px;
+    font-size: 12px;
+  }
+
+  .letter-page[data-page="4"] .wish-open-btn {
+    padding: 8px 18px;
+    font-size: 11.5px;
+  }
+
+  .letter-page[data-page="3"] .page-title {
+    font-size: 20.5px;
+  }
+
+  .letter-page[data-page="3"] .wish-card {
+    padding: 8px 7px 7px;
+    gap: 4px;
+  }
+
+  .letter-page[data-page="3"] .wish-card span {
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+  }
+
+  .letter-page[data-page="3"] .wish-card p {
+    font-size: 11.4px;
+    line-height: 1.24;
+  }
+
+  .letter-page[data-page="3"] .page-text {
+    font-size: 12.6px;
+    line-height: 1.34;
+  }
+
+  .page-inner {
+    max-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+}
