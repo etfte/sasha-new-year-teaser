@@ -23,6 +23,7 @@
   let currentIndex = 0;
   let hasReportedOpen = false;
   let hasReportedFinale = false;
+  let hasReportedClose = false;
   const pageLoadedAtMs = Date.now();
   let openedAtMs = 0;
   let windImpulse = 0;
@@ -275,8 +276,10 @@
       openedAtMs = 0;
     } else if (!openedAtMs) {
       openedAtMs = Date.now();
+    hasReportedClose = false;
     }
     hasReportedFinale = false;
+    hasReportedClose = false;
   }
 
   // Sync with remote reset triggered from the Telegram Bot button
@@ -342,6 +345,7 @@
     playChime([523.25, 659.25, 783.99, 1046.5], 0.95);
 
     openedAtMs = Date.now();
+    hasReportedClose = false;
 
     if (!hasReportedOpen) {
       hasReportedOpen = true;
@@ -370,6 +374,22 @@
   function closeEnvelope() {
     if (!isOpen || isAnimating) return;
     isAnimating = true;
+
+    if (!hasReportedClose) {
+      hasReportedClose = true;
+      const startRef = openedAtMs || pageLoadedAtMs;
+      const elapsedSec = Math.max(1, Math.round((Date.now() - startRef) / 1000));
+      const durationStr = formatDurationRu(elapsedSec);
+      const readSummary =
+        currentIndex >= FINALE_PAGE_INDEX
+          ? '✉️ Саша почитала и сложила письмо обратно в конверт!'
+          : '✉️ Саша сложила письмо обратно в конверт!';
+      notifyStatusSilently(
+        `${readSummary}\n\n⏱ Время в открытке: ${durationStr}`,
+        `[Статус] ${readSummary} (⏱ Время в открытке: ${durationStr})`,
+        'status'
+      );
+    }
 
     // Phase 1 (0–320ms): active card shrinks & tucks inside rising pocket while flap stays open behind
     scene.classList.remove('is-opening', 'is-open', 'is-sealing', 'is-finale');
