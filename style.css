@@ -569,6 +569,12 @@ body {
   font-size: 18px;
 }
 
+.teaser-emoji {
+  font-style: normal;
+  display: inline-block;
+  margin-left: 2px;
+}
+
 /* Concentric Double Gold-Foil Rounded Frame (matches outer 20px radius seamlessly) */
 .letter-page::before {
   content: '';
