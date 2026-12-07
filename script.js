@@ -759,6 +759,41 @@
     requestAnimationFrame(drawSnow);
   }
 
+  function initNewYearCountdown() {
+    const labelEl = document.getElementById('ny-countdown-label');
+    const timeEl = document.getElementById('ny-countdown-time');
+    if (!labelEl || !timeEl) return;
+
+    const targetMs = new Date(2027, 0, 1, 0, 0, 0, 0).getTime();
+    const pad2 = (value) => String(value).padStart(2, '0');
+
+    const renderCountdown = () => {
+      const diffSeconds = Math.max(0, Math.floor((targetMs - Date.now()) / 1000));
+      if (diffSeconds <= 0) {
+        labelEl.textContent = 'С Новым 2027 годом!';
+        timeEl.textContent = '✨';
+        return false;
+      }
+
+      const days = Math.floor(diffSeconds / 86400);
+      const hours = Math.floor((diffSeconds % 86400) / 3600);
+      const minutes = Math.floor((diffSeconds % 3600) / 60);
+      const seconds = diffSeconds % 60;
+
+      labelEl.textContent = 'До Нового года:';
+      timeEl.textContent = `${days}д ${pad2(hours)}ч ${pad2(minutes)}м ${pad2(seconds)}с`;
+      return true;
+    };
+
+    if (renderCountdown()) {
+      const timerId = window.setInterval(() => {
+        if (!renderCountdown()) {
+          window.clearInterval(timerId);
+        }
+      }, 1000);
+    }
+  }
+
   resizeCanvas();
   createParticles();
   drawSnow();
@@ -768,6 +803,7 @@
     createParticles();
   });
 
+  initNewYearCountdown();
   updatePagesState();
   syncRemoteResetEpoch();
 })();

@@ -301,6 +301,36 @@ body {
   text-shadow: 0 0 10px rgba(244, 218, 153, 0.8);
 }
 
+.top-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.countdown-badge {
+  gap: 6px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.countdown-badge__icon {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  color: var(--gold-light);
+  filter: drop-shadow(0 0 6px rgba(244, 218, 153, 0.55));
+}
+
+.countdown-badge__label {
+  opacity: 0.86;
+}
+
+.countdown-badge__time {
+  font-variant-numeric: tabular-nums;
+  color: #fff3d1;
+}
+
 .top-controls {
   display: flex;
   align-items: center;
@@ -1893,7 +1923,19 @@ body {
 
 @media (max-width: 520px) {
   .top-bar {
+    align-items: flex-start;
+    gap: 10px;
     padding: calc(12px + env(safe-area-inset-top, 0px)) 18px 0;
+  }
+
+  .top-badges {
+    gap: 6px;
+  }
+
+  .countdown-badge {
+    padding: 6px 12px;
+    font-size: 10px;
+    letter-spacing: 0.06em;
   }
 
   .envelope-wrapper {

@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Alice&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Great+Vibes&family=Marck+Script&family=Montserrat:wght@500;600;700&family=Philosopher:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
   <!-- Strictly clipped Fairytale Winter Midnight backdrop -->
@@ -115,9 +115,24 @@
 
   <!-- Top controls -->
   <header class="top-bar">
-    <div class="brand-badge">
-      <span class="brand-badge__spark" aria-hidden="true">✦</span>
-      <span>Зима 2026 / 2027</span>
+    <div class="top-badges">
+      <div class="brand-badge">
+        <span class="brand-badge__spark" aria-hidden="true">✦</span>
+        <span>Зима 2026 / 2027</span>
+      </div>
+      <div
+        class="brand-badge countdown-badge"
+        id="ny-countdown"
+        aria-live="off"
+        aria-label="Таймер до Нового 2027 года"
+      >
+        <svg class="countdown-badge__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="countdown-badge__label" id="ny-countdown-label">До Нового года:</span>
+        <span class="countdown-badge__time" id="ny-countdown-time">--д --ч --м --с</span>
+      </div>
     </div>
     <div class="top-controls">
       <button
@@ -339,6 +354,6 @@
     </section>
   </main>
 
-  <script src="script.js?v=1"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>
